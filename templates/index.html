@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio pribadi Krisna - Developer dan Web Designer">
+    <title>Portfolio Krisna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="hearts-background" aria-hidden="true">
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+    </div>
+    <main>
+        <section class="hero container" id="beranda">
+            <div class="hero-copy reveal">
+                <h1>Untuk My PACAR Yang Sedang Ulang Tahun <em>ZEFANYA AUDREY HUTAPEA.</em></h1>
+                <p class="hero-text">Website ini kubuat untuk kado my pacaaarrrr.</p>
+            </div>
+            <div class="hero-visual reveal">
+                <a class="gift-link" href="/kado" aria-label="Buka kado untuk Zefanya">
+                    <span class="gift-shadow"></span>
+                    <span class="gift-box">
+                        <span class="gift-ribbon-vertical"></span>
+                        <span class="gift-ribbon-horizontal"></span>
+                        <span class="gift-lid"></span>
+                        <span class="gift-bow gift-bow-left"></span>
+                        <span class="gift-bow gift-bow-right"></span>
+                    </span>
+                    <span class="gift-label">Buka Kado <b>&#8599;</b></span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

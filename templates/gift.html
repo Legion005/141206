@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kado Untuk Zefanya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="gift-page">
+    <main class="gift-page-inner container">
+        <a class="back-link" href="/">&#8592; Kembali</a>
+        <section class="gift-hero">
+            <p class="eyebrow dark"><span></span> UNTUK ZEFANYA</p>
+            <h1>Selamat Ulang Tahun, <em>Zefanya Audrey Hutapea!</em></h1>
+            <p>Semoga hari ini dan seterusnya dipenuhi kebahagiaan, kesehatan, dan semua hal baik yang kamu impikan.</p>
+            <div class="gift-heart">&#9829;</div>
+        </section>
+
+        <section class="gift-about">
+            <div class="section-heading">
+                <p class="eyebrow dark"><span></span> UCAPAN ULANG TAHUN</p>
+                <h2>HALOO SAYANGKUUU <em>SELAMAT ULANG TAHUN YAAAAA</em></h2>
+            </div>
+            <div class="about-copy">
+                <p>SEMOGA SEMAKIN PANJANG UMUR SEHAT SELALU REZEKI NYA JUGA MAKIN BANYAK YAAA SAYAANGGGG</p>
+            </div>
+        </section>
+
+        <section class="gift-memories">
+            <div class="projects-header">
+                <div>
+                    <p class="eyebrow dark"><span></span> MEMORI KITA</p>
+                    <h2>KENANGAN KITA!!!!</h2>
+                </div>
+            </div>
+            <div class="memory-gift-stage">
+                <button class="memory-gift-trigger" id="memory-gift-trigger" type="button" aria-haspopup="dialog" aria-controls="memory-video-dialog">
+                    <span class="memory-gift-shadow"></span>
+                    <span class="memory-gift-box">
+                        <span class="memory-gift-ribbon-vertical"></span>
+                        <span class="memory-gift-ribbon-horizontal"></span>
+                        <span class="memory-gift-lid"></span>
+                        <span class="memory-gift-bow memory-gift-bow-left"></span>
+                        <span class="memory-gift-bow memory-gift-bow-right"></span>
+                    </span>
+                    <span class="memory-gift-label">Tekan untuk buka kado <b>&#9654;</b></span>
+                </button>
+                <p>Tekan kadonya untuk membuka video kejutan.</p>
+            </div>
+        </section>
+
+        <dialog class="memory-video-dialog" id="memory-video-dialog" aria-label="Video kado">
+            <div class="memory-video-dialog-content">
+                <button class="memory-video-close" id="memory-video-close" type="button" aria-label="Tutup video">&times;</button>
+                <video class="memory-gift-video" id="memory-gift-video" muted playsinline preload="none" aria-label="Video kejutan">
+                    <source src="{{ url_for('static', filename='memory-gift-video.mp4') }}" type="video/mp4">
+                </video>
+                <audio id="memory-gift-audio" preload="none">
+                    <source src="{{ url_for('static', filename='memory-gift-audio.mp3') }}" type="audio/mpeg">
+                </audio>
+                <div class="memory-video-actions">
+                    <button class="memory-video-toggle" id="memory-video-toggle" type="button">
+                        <span id="memory-video-toggle-label">PAUSE VIDEO</span>
+                    </button>
+                    <p class="memory-video-error" id="memory-video-error" role="alert"></p>
+                </div>
+            </div>
+        </dialog>
+
+        <section class="gift-section" aria-labelledby="gift-title">
+            <div class="gift-section-heading">
+                <p class="eyebrow dark"><span></span> HADIAH UNTUK ZEFANYA</p>
+                <h2 id="gift-title">Video <em>Istimewa</em></h2>
+            </div>
+
+            <div class="gift-grid">
+                <article class="tiktok-card">
+                    <div class="lyric-video" id="lyric-video">
+                        <video class="birthday-video" id="birthday-video" muted preload="none" playsinline aria-label="Video untuk Zefanya">
+                            <source src="{{ url_for('static', filename='birthday-video.mp4') }}" type="video/mp4">
+                        </video>
+                        <audio id="birthday-audio" preload="none">
+                            <source src="{{ url_for('static', filename='birthday-audio.mp3') }}" type="audio/mpeg">
+                        </audio>
+                        <button class="video-play-button" id="video-play-button" type="button" aria-label="Putar video">
+                            <span id="video-play-icon">&#9654;</span>
+                            <small id="video-play-label">PLAY VIDEO</small>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const videoPlayButton = document.getElementById("video-play-button");
+        const videoPlayIcon = document.getElementById("video-play-icon");
+        const videoPlayLabel = document.getElementById("video-play-label");
+        const birthdayVideo = document.getElementById("birthday-video");
+        const birthdayAudio = document.getElementById("birthday-audio");
+        const lyricVideo = document.getElementById("lyric-video");
+
+        videoPlayButton.addEventListener("click", async () => {
+            if (birthdayVideo.paused) {
+                try {
+                    birthdayAudio.currentTime = birthdayVideo.currentTime;
+                    birthdayAudio.muted = false;
+                    birthdayAudio.volume = 1;
+                    await Promise.all([birthdayVideo.play(), birthdayAudio.play()]);
+                    birthdayAudio.currentTime = birthdayVideo.currentTime;
+                } catch (error) {
+                    birthdayVideo.pause();
+                    birthdayAudio.pause();
+                    videoPlayLabel.textContent = "TIDAK DAPAT DIPUTAR";
+                    console.error("Video atau audio gagal diputar.", error);
+                }
+            } else {
+                birthdayVideo.pause();
+            }
+        });
+
+        birthdayVideo.addEventListener("play", () => {
+            videoPlayIcon.innerHTML = "&#10074;&#10074;";
+            videoPlayLabel.textContent = "PAUSE VIDEO";
+            videoPlayButton.setAttribute("aria-label", "Jeda video");
+            lyricVideo.classList.add("is-playing");
+        });
+
+        birthdayVideo.addEventListener("pause", () => {
+            birthdayAudio.pause();
+            videoPlayIcon.innerHTML = "&#9654;";
+            videoPlayLabel.textContent = "PLAY VIDEO";
+            videoPlayButton.setAttribute("aria-label", "Putar video");
+            lyricVideo.classList.remove("is-playing");
+        });
+
+        birthdayVideo.addEventListener("ended", () => {
+            birthdayVideo.currentTime = 0;
+            birthdayAudio.pause();
+            birthdayAudio.currentTime = 0;
+            videoPlayIcon.innerHTML = "&#9654;";
+            videoPlayLabel.textContent = "PLAY VIDEO";
+            videoPlayButton.setAttribute("aria-label", "Putar video");
+            lyricVideo.classList.remove("is-playing");
+        });
+
+        const memoryGiftTrigger = document.getElementById("memory-gift-trigger");
+        const memoryVideoDialog = document.getElementById("memory-video-dialog");
+        const memoryVideoClose = document.getElementById("memory-video-close");
+        const memoryGiftVideo = document.getElementById("memory-gift-video");
+        const memoryGiftAudio = document.getElementById("memory-gift-audio");
+        const memoryVideoToggle = document.getElementById("memory-video-toggle");
+        const memoryVideoToggleLabel = document.getElementById("memory-video-toggle-label");
+        const memoryVideoError = document.getElementById("memory-video-error");
+
+        async function playMemoryGift() {
+            try {
+                memoryGiftAudio.currentTime = memoryGiftVideo.currentTime;
+                memoryGiftAudio.muted = false;
+                memoryGiftAudio.volume = 1;
+                await Promise.all([memoryGiftVideo.play(), memoryGiftAudio.play()]);
+                memoryGiftAudio.currentTime = memoryGiftVideo.currentTime;
+            } catch (error) {
+                memoryGiftVideo.pause();
+                memoryGiftAudio.pause();
+                memoryVideoError.textContent = "Video kado tidak dapat diputar.";
+                console.error("Video kado atau audionya gagal diputar.", error);
+            }
+        }
+
+        memoryGiftTrigger.addEventListener("click", async () => {
+            birthdayVideo.pause();
+            birthdayAudio.pause();
+            memoryGiftVideo.currentTime = 0;
+            memoryGiftAudio.currentTime = 0;
+            memoryVideoError.textContent = "";
+            memoryVideoToggleLabel.textContent = "PAUSE VIDEO";
+            memoryVideoDialog.showModal();
+            await playMemoryGift();
+        });
+
+        memoryVideoToggle.addEventListener("click", async () => {
+            if (memoryGiftVideo.paused) {
+                await playMemoryGift();
+            } else {
+                memoryGiftVideo.pause();
+            }
+        });
+
+        memoryGiftVideo.addEventListener("play", () => {
+            memoryVideoToggleLabel.textContent = "PAUSE VIDEO";
+        });
+
+        memoryGiftVideo.addEventListener("pause", () => {
+            memoryGiftAudio.pause();
+            memoryVideoToggleLabel.textContent = "PUTAR VIDEO";
+        });
+
+        memoryGiftVideo.addEventListener("timeupdate", () => {
+            if (!memoryGiftAudio.paused && Math.abs(memoryGiftAudio.currentTime - memoryGiftVideo.currentTime) > 0.25) {
+                memoryGiftAudio.currentTime = memoryGiftVideo.currentTime;
+            }
+        });
+
+        memoryGiftVideo.addEventListener("ended", () => {
+            memoryGiftVideo.currentTime = 0;
+            memoryGiftAudio.pause();
+            memoryGiftAudio.currentTime = 0;
+            memoryVideoToggleLabel.textContent = "PUTAR VIDEO";
+        });
+
+        memoryVideoClose.addEventListener("click", () => memoryVideoDialog.close());
+
+        memoryVideoDialog.addEventListener("click", (event) => {
+            if (event.target === memoryVideoDialog) memoryVideoDialog.close();
+        });
+
+        memoryVideoDialog.addEventListener("close", () => {
+            memoryGiftVideo.pause();
+            memoryGiftAudio.pause();
+            memoryGiftVideo.currentTime = 0;
+            memoryGiftAudio.currentTime = 0;
+            memoryVideoToggleLabel.textContent = "PUTAR VIDEO";
+        });
+    </script>
+</body>
+</html>
